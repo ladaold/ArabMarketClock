@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التوقيت العربي وبورصات العالم | أداة للمتداولين</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --trading-color: #1e3a8a;
+            --market-open: #10b981;
+            --market-closed: #ef4444;
+            --market-soon: #f59e0b;
+            --arab-countries-bg: rgba(30, 58, 138, 0.1);
+            --world-markets-bg: rgba(30, 58, 138, 0.15);
+            --dark-text: #1f2937;
+            --light-text: #f9fafb;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            color: var(--light-text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: #60a5fa;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #60a5fa, #38bdf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            line-height: 1.6;
+        }
+        
+        .current-time {
+            background: rgba(96, 165, 250, 0.15);
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.3rem;
+            display: inline-block;
+            margin-top: 10px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        
+        @media (min-width: 992px) {
+            .content-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .section {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(96, 165, 250, 0.2);
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(96, 165, 250, 0.3);
+        }
+        
+        .section-title i {
+            font-size: 1.8rem;
+            color: #60a5fa;
+        }
+        
+        .section-title h2 {
+            font-size: 1.8rem;
+        }
+        
+        .countries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .country-card {
+            background: var(--arab-countries-bg);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+        
+        .country-card:hover {
+            transform: translateY(-5px);
+            background: rgba(96, 165, 250, 0.2);
+        }
+        
+        .country-flag {
+            width: 50px;
+            height: 35px;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+        
+        .country-info {
+            flex: 1;
+        }
+        
+        .country-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .country-time {
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .markets-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .market-card {
+            background: var(--world-markets-bg);
+            border-radius: 15px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .market-card:hover {
+            transform: scale(1.02);
+        }
+        
+        .market-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .market-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(30, 58, 138, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+        
+        .market-name {
+            flex: 1;
+        }
+        
+        .market-name h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .market-status {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .status-open {
+            background: var(--market-open);
+            color: var(--dark-text);
+        }
+        
+        .status-closed {
+            background: var(--market-closed);
+            color: white;
+        }
+        
+        .status-soon {
+            background: var(--market-soon);
+            color: var(--dark-text);
+        }
+        
+        .market-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .info-box {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .info-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+        
+        .info-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .countdown {
+            font-size: 1.4rem;
+            text-align: center;
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 10px;
+            background: rgba(30, 41, 59, 0.5);
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+        }
+        
+        .holidays {
+            margin-top: 30px;
+            background: rgba(239, 68, 68, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid var(--market-closed);
+        }
+        
+        .holidays-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #fecaca;
+        }
+        
+        .holiday-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+        }
+        
+        .holiday-item {
+            background: rgba(239, 68, 68, 0.15);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .holiday-item i {
+            color: #fecaca;
+        }
+        
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            padding: 25px;
+            font-size: 1rem;
+            opacity: 0.8;
+            border-top: 1px solid rgba(96, 165, 250, 0.2);
+            width: 100%;
+        }
+        
+        .note {
+            background: rgba(96, 165, 250, 0.15);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 0.95rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .blink {
+            animation: pulse 1.5s infinite;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .countries-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .markets-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-chart-line logo-icon"></i>
+                <div>
+                    <h1>التوقيت العربي وبورصات العالم</h1>
+                    <p class="subtitle">أداة متكاملة لمقارنة التوقيت المحلي للدول العربية مع أوقات عمل أهم البورصات العالمية للمتداولين والمستثمرين</p>
+                </div>
+            </div>
+            <div class="current-time">
+                التوقيت العالمي المنسق (UTC): <span id="utc-time">--:--:--</span> | 
+                آخر تحديث: <span id="update-time">--:--:--</span>
+            </div>
+        </header>
+        
+        <div class="content-grid">
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-flag"></i>
+                    <h2>الدول العربية (22 دولة)</h2>
+                </div>
+                <div class="countries-grid" id="arab-countries">
+                    <!-- سيتم تعبئتها بالجافاسكريبت -->
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-globe"></i>
+                    <h2>البورصات العالمية</h2>
+                </div>
+                <div class="markets-container" id="world-markets">
+                    <!-- سيتم تعبئتها بالجافاسكريبت -->
+                </div>
+                
+                <div class="holidays">
+                    <div class="holidays-title">
+                        <i class="fas fa-calendar-times"></i>
+                        <h3>العطلات القادمة في البورصات العالمية</h3>
+                    </div>
+                    <div class="holiday-list">
+                        <div class="holiday-item">
+                            <i class="fas fa-calendar-day"></i>
+                            <span>25 ديسمبر: عيد الميلاد (جميع البورصات)</span>
+                        </div>
+                        <div class="holiday-item">
+                            <i class="fas fa-calendar-day"></i>
+                            <span>1 يناير: رأس السنة (جميع البورصات)</span>
+                        </div>
+                        <div class="holiday-item">
+                            <i class="fas fa-calendar-day"></i>
+                            <span>15 أغسطس: يوم الاستقلال (الهند)</span>
+                        </div>
+                        <div class="holiday-item">
+                            <i class="fas fa-calendar-day"></i>
+                            <span>23 أكتوبر: يوم الذكرى (تايلاند)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="note">
+            <i class="fas fa-info-circle"></i> ملاحظة: أوقات العمل المعروضة لا تشمل العطلات الرسمية التي تختلف حسب كل بورصة وكل دولة. يوصى بالتحقق من التقويم الرسمي لكل بورصة قبل التداول.
+        </div>
+        
+        <footer>
+            <p>أداة التوقيت العربي وبورصات العالم | تم التطوير خصيصاً للمتداولين والمستثمرين العرب</p>
+            <p>يعرض الوقت الحقيقي للدول العربية وأهم البورصات العالمية</p>
+        </footer>
+    </div>
+    
+    <script>
+        // دالة لتحويل الأرقام العربية/الهندية إلى أوروبية (0-9)
+        function toEuropeanDigits(str) {
+            return str.replace(/[٠١٢٣٤٥٦٧٨٩]/g, function(d) {
+                return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);
+            }).replace(/[۰۱۲۳۴۵۶۷۸۹]/g, function(d) {
+                return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);
+            });
+        }
+
+        // دالة جديدة لصياغة التاريخ بأرقام أوروبية
+        function formatEuropeanDate(date) {
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            const dateString = date.toLocaleDateString('ar-EG', options);
+            return toEuropeanDigits(dateString);
+        }
+
+        // بيانات الدول العربية مع المناطق الزمنية
+        const arabCountries = [
+            {name: "المملكة العربية السعودية", timezone: "Asia/Riyadh", flag: "🇸🇦"},
+            {name: "مصر", timezone: "Africa/Cairo", flag: "🇪🇬"},
+            {name: "الجزائر", timezone: "Africa/Algiers", flag: "🇩🇿"},
+            {name: "العراق", timezone: "Asia/Baghdad", flag: "🇮🇶"},
+            {name: "المغرب", timezone: "Africa/Casablanca", flag: "🇲🇦"},
+            {name: "الإمارات العربية المتحدة", timezone: "Asia/Dubai", flag: "🇦🇪"},
+            {name: "السودان", timezone: "Africa/Khartoum", flag: "🇸🇩"},
+            {name: "تونس", timezone: "Africa/Tunis", flag: "🇹🇳"},
+            {name: "سوريا", timezone: "Asia/Damascus", flag: "🇸🇾"},
+            {name: "الصومال", timezone: "Africa/Mogadishu", flag: "🇸🇴"},
+            {name: "اليمن", timezone: "Asia/Aden", flag: "🇾🇪"},
+            {name: "ليبيا", timezone: "Africa/Tripoli", flag: "🇱🇾"},
+            {name: "الأردن", timezone: "Asia/Amman", flag: "🇯🇴"},
+            {name: "لبنان", timezone: "Asia/Beirut", flag: "🇱🇧"},
+            {name: "فلسطين", timezone: "Asia/Gaza", flag: "🇵🇸"},
+            {name: "موريتانيا", timezone: "Africa/Nouakchott", flag: "🇲🇷"},
+            {name: "عُمان", timezone: "Asia/Muscat", flag: "🇴🇲"},
+            {name: "الكويت", timezone: "Asia/Kuwait", flag: "🇰🇼"},
+            {name: "قطر", timezone: "Asia/Qatar", flag: "🇶🇦"},
+            {name: "البحرين", timezone: "Asia/Bahrain", flag: "🇧🇭"},
+            {name: "جيبوتي", timezone: "Africa/Djibouti", flag: "🇩🇯"},
+            {name: "جزر القمر", timezone: "Indian/Comoro", flag: "🇰🇲"}
+        ];
+
+        // بيانات البورصات العالمية
+        const worldMarkets = [
+            {
+                name: "بورصة نيويورك",
+                code: "NYSE",
+                timezone: "America/New_York",
+                open: { hour: 9, minute: 30 },
+                close: { hour: 16, minute: 0 },
+                icon: "fas fa-building",
+                color: "#2563eb",
+                workingDays: [1, 2, 3, 4, 5] // الاثنين إلى الجمعة
+            },
+            {
+                name: "بورصة لندن",
+                code: "LSE",
+                timezone: "Europe/London",
+                open: { hour: 8, minute: 0 },
+                close: { hour: 16, minute: 30 },
+                icon: "fas fa-landmark",
+                color: "#dc2626",
+                workingDays: [1, 2, 3, 4, 5]
+            },
+            {
+                name: "بورصة طوكيو",
+                code: "TSE",
+                timezone: "Asia/Tokyo",
+                open: { hour: 9, minute: 0 },
+                close: { hour: 15, minute: 0 },
+                icon: "fas fa-torii-gate",
+                color: "#7c3aed",
+                workingDays: [1, 2, 3, 4, 5]
+            },
+            {
+                name: "بورصة سيدني",
+                code: "ASX",
+                timezone: "Australia/Sydney",
+                open: { hour: 10, minute: 0 },
+                close: { hour: 16, minute: 0 },
+                icon: "fas fa-koala",
+                color: "#059669",
+                workingDays: [1, 2, 3, 4, 5]
+            }
+        ];
+
+        // عناصر DOM
+        const arabCountriesContainer = document.getElementById('arab-countries');
+        const worldMarketsContainer = document.getElementById('world-markets');
+        const updateTimeElement = document.getElementById('update-time');
+        const utcTimeElement = document.getElementById('utc-time');
+
+        // تنسيق الوقت بأرقام أوروبية
+        function formatTime(date) {
+            const hours = date.getHours().toString().padStart(2, '0');
+            const minutes = date.getMinutes().toString().padStart(2, '0');
+            const seconds = date.getSeconds().toString().padStart(2, '0');
+            return `${hours}:${minutes}:${seconds}`;
+        }
+
+        // تحديث أوقات الدول العربية
+        function updateArabCountries() {
+            arabCountriesContainer.innerHTML = '';
+            
+            arabCountries.forEach(country => {
+                const now = new Date();
+                const options = { 
+                    timeZone: country.timezone, 
+                    hour: '2-digit', 
+                    minute: '2-digit', 
+                    second: '2-digit',
+                    hour12: false 
+                };
+                
+                // الحصول على الوقت كسلسلة ثم تحويل أرقامها
+                let timeString = now.toLocaleTimeString('ar-EG', options);
+                timeString = toEuropeanDigits(timeString);
+                
+                const countryCard = document.createElement('div');
+                countryCard.className = 'country-card';
+                countryCard.innerHTML = `
+                    <div class="country-flag">
+                        ${country.flag}
+                    </div>
+                    <div class="country-info">
+                        <div class="country-name">${country.name}</div>
+                        <div class="country-time">${timeString}</div>
+                    </div>
+                `;
+                
+                arabCountriesContainer.appendChild(countryCard);
+            });
+        }
+
+        // تحديث حالة البورصات
+        function updateWorldMarkets() {
+            worldMarketsContainer.innerHTML = '';
+            
+            worldMarkets.forEach(market => {
+                const now = new Date();
+                const marketTime = new Date(now.toLocaleString('en-US', { timeZone: market.timezone }));
+                
+                // تحويل وقت البورصة إلى أرقام أوروبية
+                let marketTimeString = formatTime(marketTime);
+                
+                // تحويل تاريخ البورصة إلى أرقام أوروبية
+                const marketDate = formatEuropeanDate(marketTime);
+                
+                // حساب وقت الفتح والإغلاق
+                const openTime = new Date(marketTime);
+                openTime.setHours(market.open.hour, market.open.minute, 0, 0);
+                
+                const closeTime = new Date(marketTime);
+                closeTime.setHours(market.close.hour, market.close.minute, 0, 0);
+                
+                // حساب حالة السوق
+                let marketStatus = 'closed';
+                let statusText = 'مغلقة';
+                let statusClass = 'status-closed';
+                let countdownText = '';
+                let countdownValue = '';
+                
+                const isWorkingDay = market.workingDays.includes(marketTime.getDay());
+                
+                if (isWorkingDay) {
+                    if (marketTime >= openTime && marketTime < closeTime) {
+                        marketStatus = 'open';
+                        statusText = 'مفتوحة الآن';
+                        statusClass = 'status-open';
+                        
+                        // حساب الوقت المتبقي للإغلاق
+                        const diff = closeTime - marketTime;
+                        const hours = Math.floor(diff / (1000 * 60 * 60));
+                        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                        countdownValue = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                        countdownText = `يغلق بعد: ${countdownValue}`;
+                    } else if (marketTime < openTime) {
+                        marketStatus = 'soon';
+                        statusText = 'تفتح قريباً';
+                        statusClass = 'status-soon';
+                        
+                        // حساب الوقت المتبقي للفتح
+                        const diff = openTime - marketTime;
+                        const hours = Math.floor(diff / (1000 * 60 * 60));
+                        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                        countdownValue = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                        countdownText = `تفتح بعد: ${countdownValue}`;
+                    } else {
+                        // السوق مغلق اليوم وسيفتح غداً
+                        const nextOpen = new Date(marketTime);
+                        nextOpen.setDate(nextOpen.getDate() + 1);
+                        nextOpen.setHours(market.open.hour, market.open.minute, 0, 0);
+                        
+                        const diff = nextOpen - marketTime;
+                        const hours = Math.floor(diff / (1000 * 60 * 60));
+                        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                        countdownValue = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                        countdownText = `تفتح غداً بعد: ${countdownValue}`;
+                    }
+                } else {
+                    statusText = 'عطلة نهاية الأسبوع';
+                    countdownText = 'ستفتح يوم العمل القادم';
+                }
+                
+                const marketCard = document.createElement('div');
+                marketCard.className = 'market-card';
+                marketCard.innerHTML = `
+                    <div class="market-header">
+                        <div class="market-icon" style="background: linear-gradient(135deg, ${market.color}, #0f172a);">
+                            <i class="${market.icon}"></i>
+                        </div>
+                        <div class="market-name">
+                            <h3>${market.name} <span style="opacity: 0.7; font-size: 0.9rem;">(${market.code})</span></h3>
+                            <div class="market-status ${statusClass}">${statusText}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="market-time">${marketTimeString}</div>
+                    <div class="market-date">${marketDate}</div>
+                    
+                    <div class="market-info">
+                        <div class="info-box">
+                            <div class="info-label">وقت الفتح</div>
+                            <div class="info-value">${market.open.hour}:${market.open.minute.toString().padStart(2, '0')}</div>
+                        </div>
+                        <div class="info-box">
+                            <div class="info-label">وقت الإغلاق</div>
+                            <div class="info-value">${market.close.hour}:${market.close.minute.toString().padStart(2, '0')}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="countdown">${countdownText}</div>
+                `;
+                
+                worldMarketsContainer.appendChild(marketCard);
+            });
+        }
+
+        // تحديث الوقت العالمي
+        function updateGlobalTime() {
+            const now = new Date();
+            
+            // تحويل التوقيت العالمي
+            let utcTime = now.toISOString().substr(11, 8);
+            
+            // تحويل وقت التحديث
+            let updateTime = formatTime(now);
+            
+            updateTimeElement.textContent = updateTime;
+            utcTimeElement.textContent = utcTime;
+        }
+
+        // تحديث كل شيء
+        function updateAll() {
+            updateArabCountries();
+            updateWorldMarkets();
+            updateGlobalTime();
+        }
+
+        // بدء التحديث
+        updateAll();
+        setInterval(updateAll, 1000);
+
+        // إنشاء أعلام الدول (بديل عن الصور الحقيقية)
+        document.querySelectorAll('.country-flag').forEach((flag, index) => {
+            if (index % 3 === 0) {
+                flag.style.background = 'linear-gradient(to right, #ef4444, #f59e0b)';
+            } else if (index % 3 === 1) {
+                flag.style.background = 'linear-gradient(to right, #3b82f6, #10b981)';
+            } else {
+                flag.style.background = 'linear-gradient(to right, #8b5cf6, #ec4899)';
+            }
+        });
+    </script>
+</body>
+</html>
